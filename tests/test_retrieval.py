@@ -28,7 +28,7 @@ def test_season_aware_search(mock_client):
     mock_session = MagicMock()
     mock_client.session.return_value = mock_session
     
-    msgs = [Message(role="user", content="hello"), Message(role="assistant", content="world")]
+    msgs = [Message.create_user("hello"), Message.create_assistant("world")]
     result = season_aware_search("test query", msgs, target_uri="viking://target/")
     
     mock_client.session.assert_called_once()

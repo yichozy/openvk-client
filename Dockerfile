@@ -3,6 +3,13 @@ FROM python:3.12-slim
 # Set the working directory
 WORKDIR /app
 
+# Install system dependencies required for openviking (AGFS) compilation
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    cmake \
+    golang \
+    && rm -rf /var/lib/apt/lists/*
+
 # Copy the requirements file and install dependencies
 COPY requirements.txt .
 
